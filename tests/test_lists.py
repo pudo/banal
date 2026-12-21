@@ -307,6 +307,16 @@ def test_first_skips_none():
     assert first([None, None, 3]) == 3
 
 
+def test_first_stops_at_first_non_none():
+    class Items(list):
+        def __iter__(self):
+            yield None
+            yield 0
+            raise AssertionError("read past the first non-None item")
+
+    assert first(Items()) == 0
+
+
 def test_first_all_none():
     assert first([None, None]) is None
 

@@ -141,9 +141,10 @@ def first(lst: T) -> T:
 def first(lst: Any) -> Any:
     """Return the first non-None element, or None if empty.
 
-    Input is passed through ensure_list, so None returns None, scalars
-    return themselves, and sequences are searched for the first non-None item."""
-    for item in ensure_list(lst):
+    Scalars return themselves. Search collections without copying them."""
+    if not is_listish(lst):
+        return lst
+    for item in lst:
         if item is not None:
             return item
     return None
